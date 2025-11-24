@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regex Form Validation</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card p-4 shadow">
+        <h3 class="text-center mb-3">Regex Form Validation (Single File)</h3>
+
+        <form id="myForm" novalidate>
+
+            <!-- NAME -->
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" required>
+                <div class="invalid-feedback">Enter a valid name (letters only).</div>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="text" class="form-control" id="email" required>
+                <div class="invalid-feedback">Enter a valid email.</div>
+            </div>
+
+            <!-- PHONE -->
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text" class="form-control" id="phone" required>
+                <div class="invalid-feedback">Enter a valid 10-digit phone number.</div>
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" required>
+                <div class="invalid-feedback">
+                    Password must contain uppercase, lowercase, number & special character.
+                </div>
+            </div>
+
+            <button class="btn btn-primary w-100">Submit</button>
+
+        </form>
+
+        <!-- SUCCESS MESSAGE -->
+        <div id="successMessage" class="alert alert-success mt-4 d-none">
+            Form submitted successfully!
+        </div>
+
+    </div>
+</div>
+
+<script>
+    document.getElementById("myForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        let name = document.getElementById("name");
+        let email = document.getElementById("email");
+        let phone = document.getElementById("phone");
+        let password = document.getElementById("password");
+        let successMsg = document.getElementById("successMessage");
+
+        let valid = true;
+
+        // REGEX
+        const nameRegex = /^[A-Za-z\s]+$/;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const phoneRegex = /^[0-9]{10}$/;
+        const passwordRegex =
+            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{6,}$/;
+
+        // NAME VALIDATION
+        if (!nameRegex.test(name.value)) {
+            name.classList.add("is-invalid");
+            valid = false;
+        } else {
+            name.classList.remove("is-invalid");
+            name.classList.add("is-valid");
+        }
+
+        // EMAIL VALIDATION
+        if (!emailRegex.test(email.value)) {
+            email.classList.add("is-invalid");
+            valid = false;
+        } else {
+            email.classList.remove("is-invalid");
+            email.classList.add("is-valid");
+        }
+
+        // PHONE VALIDATION
+        if (!phoneRegex.test(phone.value)) {
+            phone.classList.add("is-invalid");
+            valid = false;
+        } else {
+            phone.classList.remove("is-invalid");
+            phone.classList.add("is-valid");
+        }
+
+        // PASSWORD VALIDATION
+        if (!passwordRegex.test(password.value)) {
+            password.classList.add("is-invalid");
+            valid = false;
+        } else {
+            password.classList.remove("is-invalid");
+            password.classList.add("is-valid");
+        }
+
+        // SUCCESS
+        if (valid) {
+            successMsg.classList.remove("d-none");
+            this.reset();
+
+            // Remove green border after reset
+            const inputs = document.querySelectorAll(".is-valid");
+            inputs.forEach(i => i.classList.remove("is-valid"));
+        }
+    });
+</script>
+
+</body>
+</html>
